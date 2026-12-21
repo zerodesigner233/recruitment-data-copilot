@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hermes Copilot API 文档 - hermes portal</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="/">
+    <span class="brand-icon">H</span>
+    hermes portal
+  </a>
+  <nav aria-label="主导航" class="header-nav">
+    <a href="/">首页</a>
+    <a href="/api" class="{{ 'active' if active == 'api' else '' }}">API</a>
+    <a href="/dashboard" class="{{ 'active' if active == 'dashboard' else '' }}">看板</a>
+    <a href="/store" class="{{ 'active' if active == 'store' else '' }}">商店</a>
+  </nav>
+</header>
+
+<main>
+  <div class="max-w-4xl mx-auto">
+    <header class="mb-6">
+      <h1 class="page-title">Hermes Copilot API 文档</h1>
+      <p class="muted">版本 v0.1.0 · 所有接口在 http://127.0.0.1:8125 运行</p>
+    </header>
+
+    <div class="grid grid-3 mb-6">
+      <div class="card">
+        <h3 style="margin:0 0 8px;">核心端点</h3>
+        <ul class="list-check" style="font-size: 13px;">
+          <li><a href="/api/docs" class="muted">GET /docs - Swagger UI</a></li>
+          <li><a href="/api/ask" class="muted">POST /ask - 问答生成</a></li>
+          <li><a href="/api/tools" class="muted">GET /tools - 可用工具列表</a></li>
+          <li><a href="/api/eval/run" class="muted">POST /eval/run - 评测运行</a></li>
+          <li><a href="/api/metrics" class="muted">GET /metrics - 性能指标</a></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;">认证</h3>
+        <p class="muted" style="font-size: 12px;">大多数 endpoint 需要 Bearer token。使用 <code>/auth/token</code> 获取凭据。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 8px;">速查</h3>
+        <p class="muted">最常用的组合：<code>POST /ask</code> → <code>GET /metrics</code></p>
+      </div>
+    </div>
+
+    <!-- Swagger UI 占位 -->
+    <div class="card">
+      <h3 style="margin:0 0 8px;">Swagger/OpenAPI 规格</h3>
+      <div id="swagger-placeholder" style="height: 500px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius);">
+        <div style="padding: 20px; color: var(--muted);">
+          <p>Swagger UI 将自动加载 <code>/api/spec</code> 生成的规格文档。</p>
+          <p>或直接访问 <a href="/api/spec" target="_blank" class="muted">/api/spec</a> 查看原始 JSON/YAML 规格。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 接口详情 -->
+    <section class="mt-6">
+      <h2 class="card-header" style="font-size: 14px; margin: 0 0 12px;">POST /ask - 问答生成</h2>
+      <div class="card-body">
+        <form id="ask-form" class="stack" style="max-width: 500px;">
+          <label>问题
+            <textarea name="question" rows="3" placeholder="输入您的问题..." required style="width: 100%; padding: 10px 12px; margin-bottom: 12px;"></textarea>
+          </label>
+          <label>模型
+            <select name="model" style="width: 100%; padding: 10px 12px; margin-bottom: 12px;">
+              <option value="default">default (默认)</option>
+              <option value="gpt-4">gpt-4</option>
+              <option value="claude-3">claude-3</option>
+            </select>
+          </label>
+          <button class="btn btn-primary w-full" type="submit">生成答案</button>
+        </form>
+        <div id="ask-result" class="mt-4"></div>
+      </div>
+    </section>
+
+    <footer class="mt-6 pt-6 border-t" style="color: var(--muted); font-size: 12px;">
+      <p>Hermes Copilot · 为招聘情报和数字作品设计的 AI 辅助平台</p>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

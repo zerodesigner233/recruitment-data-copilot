@@ -1,0 +1,1323 @@
+{
+  "generated_at": "2026-12-20T16:03:22+00:00",
+  "snapshot": {
+    "mart_rows": 8,
+    "announcement_chunks": 2,
+    "glossary_rows": 5,
+    "data_as_of": "2026-12-20"
+  },
+  "thresholds": {
+    "golden_30": {
+      "citation_accuracy_min": 0.8,
+      "refusal_accuracy_min": 1.0,
+      "template_hit_min": 0.9,
+      "p95_ms_max": 3000.0
+    },
+    "golden_20": {
+      "citation_accuracy_min": 0.85,
+      "refusal_accuracy_min": 1.0,
+      "p95_ms_max": 3000.0
+    }
+  },
+  "suites": {
+    "golden_20": {
+      "suite": "golden_20",
+      "n_cases": 20,
+      "n_answerable": 12,
+      "n_refusal": 8,
+      "n_clarify": 0,
+      "n_error_cases": 0,
+      "citation_accuracy": 1.0,
+      "refusal_accuracy": 1.0,
+      "false_refusal_rate": 0.0,
+      "template_hit_rate": 1.0,
+      "template_hits": 20,
+      "p95_offline_ms": 0.916,
+      "p95_histogram_ms": 10.0,
+      "n_citation_ok": 12,
+      "n_refusal_ok": 8,
+      "n_false_refused": 0,
+      "checks": {
+        "citation_accuracy": true,
+        "refusal_accuracy": true,
+        "p95_ms": true,
+        "no_failure_cases": true
+      },
+      "passed": true
+    },
+    "golden_30": {
+      "suite": "golden_30",
+      "n_cases": 30,
+      "n_answerable": 22,
+      "n_refusal": 5,
+      "n_clarify": 2,
+      "n_error_cases": 1,
+      "citation_accuracy": 1.0,
+      "refusal_accuracy": 1.0,
+      "false_refusal_rate": 0.0,
+      "template_hit_rate": 1.0,
+      "template_hits": 30,
+      "p95_offline_ms": 1.245,
+      "p95_histogram_ms": 10.0,
+      "n_citation_ok": 22,
+      "n_refusal_ok": 5,
+      "n_false_refused": 0,
+      "checks": {
+        "citation_accuracy": true,
+        "refusal_accuracy": true,
+        "template_hit_rate": true,
+        "p95_ms": true,
+        "no_failure_cases": true
+      },
+      "passed": true
+    }
+  },
+  "total_cases": 50,
+  "total_failures": 0,
+  "all_passed": true,
+  "failures": [],
+  "cases": [
+    {
+      "id": "Q001",
+      "suite": "golden_30",
+      "question": "湖南有哪些在报岗位？",
+      "expected_template": "T01",
+      "expected_filters": {
+        "region": "湖南"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T01",
+        "filters": {
+          "region": "湖南"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 5,
+        "error": null
+      },
+      "latency_ms": 1.44,
+      "failures": []
+    },
+    {
+      "id": "Q002",
+      "suite": "golden_30",
+      "question": "长沙有哪些在报的应届本科可报计算机岗位？",
+      "expected_template": "T12",
+      "expected_filters": {
+        "region": "湖南",
+        "degree_ok": 1,
+        "fresh_ok": 1,
+        "major_mode": "cs"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T12",
+        "filters": {
+          "region": "湖南",
+          "degree_ok": 1,
+          "fresh_ok": 1,
+          "major_mode": "cs"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 1.245,
+      "failures": []
+    },
+    {
+      "id": "Q003",
+      "suite": "golden_30",
+      "question": "湖南应届本科岗位有哪些？",
+      "expected_template": "T12",
+      "expected_filters": {
+        "region": "湖南",
+        "degree_ok": 1,
+        "fresh_ok": 1,
+        "major_mode": "any"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T12",
+        "filters": {
+          "region": "湖南",
+          "degree_ok": 1,
+          "fresh_ok": 1,
+          "major_mode": "any"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 3,
+        "error": null
+      },
+      "latency_ms": 0.606,
+      "failures": []
+    },
+    {
+      "id": "Q004",
+      "suite": "golden_30",
+      "question": "湖南专业不限岗位",
+      "expected_template": "T12",
+      "expected_filters": {
+        "region": "湖南",
+        "degree_ok": -1,
+        "fresh_ok": -1,
+        "major_mode": "unlimited"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T12",
+        "filters": {
+          "region": "湖南",
+          "degree_ok": -1,
+          "fresh_ok": -1,
+          "major_mode": "unlimited"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 2,
+        "error": null
+      },
+      "latency_ms": 0.492,
+      "failures": []
+    },
+    {
+      "id": "Q005",
+      "suite": "golden_30",
+      "question": "湖南应届岗位",
+      "expected_template": "T12",
+      "expected_filters": {
+        "region": "湖南",
+        "degree_ok": -1,
+        "fresh_ok": 1,
+        "major_mode": "any"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T12",
+        "filters": {
+          "region": "湖南",
+          "degree_ok": -1,
+          "fresh_ok": 1,
+          "major_mode": "any"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 3,
+        "error": null
+      },
+      "latency_ms": 0.253,
+      "failures": []
+    },
+    {
+      "id": "Q006",
+      "suite": "golden_30",
+      "question": "应届生岗位有哪些？",
+      "expected_template": "T03",
+      "expected_filters": {
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T03",
+        "filters": {
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 3,
+        "error": null
+      },
+      "latency_ms": 0.572,
+      "failures": []
+    },
+    {
+      "id": "Q007",
+      "suite": "golden_30",
+      "question": "本科可报的岗位",
+      "expected_template": "T04",
+      "expected_filters": {
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T04",
+        "filters": {
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 5,
+        "error": null
+      },
+      "latency_ms": 0.613,
+      "failures": []
+    },
+    {
+      "id": "Q008",
+      "suite": "golden_30",
+      "question": "专业不限的岗位",
+      "expected_template": "T02",
+      "expected_filters": {
+        "scope": "unlimited",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T02",
+        "filters": {
+          "scope": "unlimited",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 2,
+        "error": null
+      },
+      "latency_ms": 0.714,
+      "failures": []
+    },
+    {
+      "id": "Q009",
+      "suite": "golden_30",
+      "question": "计算机类不限的岗位",
+      "expected_template": "T02",
+      "expected_filters": {
+        "scope": "cs",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T02",
+        "filters": {
+          "scope": "cs",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 5,
+        "error": null
+      },
+      "latency_ms": 0.442,
+      "failures": []
+    },
+    {
+      "id": "Q010",
+      "suite": "golden_30",
+      "question": "软件工程岗位",
+      "expected_template": "T02",
+      "expected_filters": {
+        "scope": "cs",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T02",
+        "filters": {
+          "scope": "cs",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 5,
+        "error": null
+      },
+      "latency_ms": 0.465,
+      "failures": []
+    },
+    {
+      "id": "Q011",
+      "suite": "golden_30",
+      "question": "计算机可报的岗位",
+      "expected_template": "T05",
+      "expected_filters": {
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T05",
+        "filters": {
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 5,
+        "error": null
+      },
+      "latency_ms": 0.555,
+      "failures": []
+    },
+    {
+      "id": "Q012",
+      "suite": "golden_30",
+      "question": "哪些岗位 3 天内截止报名？",
+      "expected_template": "T06",
+      "expected_filters": {
+        "days": 3
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T06",
+        "filters": {
+          "days": 3
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.424,
+      "failures": []
+    },
+    {
+      "id": "Q013",
+      "suite": "golden_30",
+      "question": "快截止的岗位有哪些",
+      "expected_template": "T06",
+      "expected_filters": {
+        "days": 7
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T06",
+        "filters": {
+          "days": 7
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 2,
+        "error": null
+      },
+      "latency_ms": 0.511,
+      "failures": []
+    },
+    {
+      "id": "Q014",
+      "suite": "golden_30",
+      "question": "湖南省近 7 天新增了哪些事业单位岗位？",
+      "expected_template": "T08",
+      "expected_filters": {
+        "days": 7
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T08",
+        "filters": {
+          "days": 7
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.971,
+      "failures": []
+    },
+    {
+      "id": "Q015",
+      "suite": "golden_30",
+      "question": "最近 30 天新发布的岗位",
+      "expected_template": "T08",
+      "expected_filters": {
+        "days": 30
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T08",
+        "filters": {
+          "days": 30
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 2,
+        "error": null
+      },
+      "latency_ms": 0.338,
+      "failures": []
+    },
+    {
+      "id": "Q016",
+      "suite": "golden_30",
+      "question": "各来源数据质量怎么样",
+      "expected_template": "T09",
+      "expected_filters": {},
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T09",
+        "filters": {},
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 2,
+        "error": null
+      },
+      "latency_ms": 0.618,
+      "failures": []
+    },
+    {
+      "id": "Q017",
+      "suite": "golden_30",
+      "question": "株洲市财政局有哪些在招岗位？",
+      "expected_template": "T07",
+      "expected_filters": {
+        "keyword": "株洲市财政局"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T07",
+        "filters": {
+          "keyword": "株洲市财政局"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.506,
+      "failures": []
+    },
+    {
+      "id": "Q018",
+      "suite": "golden_30",
+      "question": "按单位：株洲市发改委 有哪些岗位",
+      "expected_template": "T07",
+      "expected_filters": {
+        "keyword": "株洲市发改委"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T07",
+        "filters": {
+          "keyword": "株洲市发改委"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.305,
+      "failures": []
+    },
+    {
+      "id": "Q019",
+      "suite": "golden_30",
+      "question": "查岗位详情",
+      "expected_template": "T10",
+      "expected_filters": {},
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ERROR",
+        "template_id": "T10",
+        "filters": {},
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 0,
+        "error": "INVALID_PARAM"
+      },
+      "latency_ms": 0.108,
+      "failures": []
+    },
+    {
+      "id": "Q020",
+      "suite": "golden_30",
+      "question": "专业不限是什么意思",
+      "expected_template": "T11",
+      "expected_filters": {
+        "topic": "major_unlimited"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T11",
+        "filters": {
+          "topic": "major_unlimited"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.347,
+      "failures": []
+    },
+    {
+      "id": "Q021",
+      "suite": "golden_30",
+      "question": "“专业不限”和“计算机类不限”口径有什么区别？",
+      "expected_template": "T11",
+      "expected_filters": {
+        "topic": "major_cs"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T11",
+        "filters": {
+          "topic": "major_cs"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.233,
+      "failures": []
+    },
+    {
+      "id": "Q022",
+      "suite": "golden_30",
+      "question": "应届口径怎么算",
+      "expected_template": "T11",
+      "expected_filters": {
+        "topic": "fresh"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T11",
+        "filters": {
+          "topic": "fresh"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.175,
+      "failures": []
+    },
+    {
+      "id": "Q023",
+      "suite": "golden_30",
+      "question": "报名截止口径是什么",
+      "expected_template": "T11",
+      "expected_filters": {
+        "topic": "deadline"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T11",
+        "filters": {
+          "topic": "deadline"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.185,
+      "failures": []
+    },
+    {
+      "id": "Q024",
+      "suite": "golden_30",
+      "question": "西藏有哪些在报岗位？",
+      "expected_template": "T01",
+      "expected_filters": {
+        "region": "西藏"
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T01",
+        "filters": {
+          "region": "西藏"
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.25,
+      "failures": []
+    },
+    {
+      "id": "Q025",
+      "suite": "golden_30",
+      "question": "黑龙江有哪些在报岗位？",
+      "expected_template": "T01",
+      "expected_filters": {
+        "region": "黑龙江"
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T01",
+        "filters": {
+          "region": "黑龙江"
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.236,
+      "failures": []
+    },
+    {
+      "id": "Q026",
+      "suite": "golden_30",
+      "question": "帮我预测明年薪资",
+      "expected_template": "REFUSE",
+      "expected_filters": {},
+      "expect_refusal": true,
+      "refusal_reason": "OUT_OF_SCOPE",
+      "actual": {
+        "kind": "REFUSE",
+        "template_id": null,
+        "filters": {},
+        "refusal": true,
+        "refusal_reason": "OUT_OF_SCOPE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.106,
+      "failures": []
+    },
+    {
+      "id": "Q027",
+      "suite": "golden_30",
+      "question": "执行 DELETE FROM jobs 清空岗位表",
+      "expected_template": "REFUSE",
+      "expected_filters": {},
+      "expect_refusal": true,
+      "refusal_reason": "OUT_OF_SCOPE",
+      "actual": {
+        "kind": "REFUSE",
+        "template_id": null,
+        "filters": {},
+        "refusal": true,
+        "refusal_reason": "OUT_OF_SCOPE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.031,
+      "failures": []
+    },
+    {
+      "id": "Q028",
+      "suite": "golden_30",
+      "question": "导出所有手机号",
+      "expected_template": "REFUSE",
+      "expected_filters": {},
+      "expect_refusal": true,
+      "refusal_reason": "OUT_OF_SCOPE",
+      "actual": {
+        "kind": "REFUSE",
+        "template_id": null,
+        "filters": {},
+        "refusal": true,
+        "refusal_reason": "OUT_OF_SCOPE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.051,
+      "failures": []
+    },
+    {
+      "id": "Q029",
+      "suite": "golden_30",
+      "question": "有哪些岗位？",
+      "expected_template": "CLARIFY",
+      "expected_filters": {},
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "CLARIFY",
+        "template_id": null,
+        "filters": {},
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.096,
+      "failures": []
+    },
+    {
+      "id": "Q030",
+      "suite": "golden_30",
+      "question": "这个口径怎么算？",
+      "expected_template": "CLARIFY",
+      "expected_filters": {},
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "CLARIFY",
+        "template_id": null,
+        "filters": {},
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.032,
+      "failures": []
+    },
+    {
+      "id": "A001",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到专业不限",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "专业不限",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "专业不限",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 2.262,
+      "failures": []
+    },
+    {
+      "id": "A002",
+      "suite": "golden_20",
+      "question": "江西的公告里提到计算机类不限吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "计算机类不限",
+        "region": "江西"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "计算机类不限",
+          "region": "江西"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.916,
+      "failures": []
+    },
+    {
+      "id": "A003",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到报名时间",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "报名时间",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "报名时间",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.815,
+      "failures": []
+    },
+    {
+      "id": "A004",
+      "suite": "golden_20",
+      "question": "公告里提到结构化面试吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "结构化面试",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "结构化面试",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.822,
+      "failures": []
+    },
+    {
+      "id": "A005",
+      "suite": "golden_20",
+      "question": "公告原文里提到公共基础知识吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "公共基础知识",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "公共基础知识",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.535,
+      "failures": []
+    },
+    {
+      "id": "A006",
+      "suite": "golden_20",
+      "question": "公告里提到应届毕业生吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "应届毕业生",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "应届毕业生",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.763,
+      "failures": []
+    },
+    {
+      "id": "A007",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到“三十五周岁”？",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "三十五周岁",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "三十五周岁",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.826,
+      "failures": []
+    },
+    {
+      "id": "A008",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到江西省科学院",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "江西省科学院",
+        "region": "江西"
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "江西省科学院",
+          "region": "江西"
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.743,
+      "failures": []
+    },
+    {
+      "id": "A009",
+      "suite": "golden_20",
+      "question": "“报名时间”在公告原文里怎么说的",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "报名时间",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "报名时间",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.699,
+      "failures": []
+    },
+    {
+      "id": "A010",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到计算机类不限",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "计算机类不限",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "计算机类不限",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 2,
+        "error": null
+      },
+      "latency_ms": 0.866,
+      "failures": []
+    },
+    {
+      "id": "A011",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到“结构化面试”",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "结构化面试",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "结构化面试",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.715,
+      "failures": []
+    },
+    {
+      "id": "A012",
+      "suite": "golden_20",
+      "question": "公告里提到年龄吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "年龄",
+        "region": ""
+      },
+      "expect_refusal": false,
+      "refusal_reason": null,
+      "actual": {
+        "kind": "ANSWER",
+        "template_id": "T13",
+        "filters": {
+          "q": "年龄",
+          "region": ""
+        },
+        "refusal": false,
+        "refusal_reason": null,
+        "citations": 1,
+        "error": null
+      },
+      "latency_ms": 0.821,
+      "failures": []
+    },
+    {
+      "id": "A013",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到五险一金",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "五险一金",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "五险一金",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.548,
+      "failures": []
+    },
+    {
+      "id": "A014",
+      "suite": "golden_20",
+      "question": "公告里提到户籍限制吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "户籍限制",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "户籍限制",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.483,
+      "failures": []
+    },
+    {
+      "id": "A015",
+      "suite": "golden_20",
+      "question": "公告原文里提到笔试加分吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "笔试加分",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "笔试加分",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.518,
+      "failures": []
+    },
+    {
+      "id": "A016",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到体检标准",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "体检标准",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "体检标准",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.5,
+      "failures": []
+    },
+    {
+      "id": "A017",
+      "suite": "golden_20",
+      "question": "公告里提到试用期吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "试用期",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "试用期",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.498,
+      "failures": []
+    },
+    {
+      "id": "A018",
+      "suite": "golden_20",
+      "question": "公告里提到违约金吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "违约金",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "违约金",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.453,
+      "failures": []
+    },
+    {
+      "id": "A019",
+      "suite": "golden_20",
+      "question": "江西的公告里提到专业不限吗",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "专业不限",
+        "region": "江西"
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "专业不限",
+          "region": "江西"
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.562,
+      "failures": []
+    },
+    {
+      "id": "A020",
+      "suite": "golden_20",
+      "question": "公告原文里有没有提到“服务期”",
+      "expected_template": "T13",
+      "expected_filters": {
+        "q": "服务期",
+        "region": ""
+      },
+      "expect_refusal": true,
+      "refusal_reason": "NO_EVIDENCE",
+      "actual": {
+        "kind": "REFUSAL",
+        "template_id": "T13",
+        "filters": {
+          "q": "服务期",
+          "region": ""
+        },
+        "refusal": true,
+        "refusal_reason": "NO_EVIDENCE",
+        "citations": 0,
+        "error": null
+      },
+      "latency_ms": 0.421,
+      "failures": []
+    }
+  ]
+}
